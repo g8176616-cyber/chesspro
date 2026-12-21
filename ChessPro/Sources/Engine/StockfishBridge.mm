@@ -110,7 +110,8 @@ extern int stockfish_main(int argc, char **argv);
         NSArray *keys = [_pv.allKeys sortedArrayUsingSelector:@selector(compare:)];
         for (NSNumber *k in keys) {
             NSMutableDictionary *d = [_pv[k] mutableCopy];
-            d[@"move"] = [d[@"pv"] count] ? d[@"pv"][0] : @"";
+            NSArray *pv = d[@"pv"];
+            d[@"move"] = pv.count ? pv[0] : @"";
             [out addObject:d];
         }
         void (^h)(NSArray *, NSString *) = _handler;

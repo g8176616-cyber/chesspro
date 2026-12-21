@@ -2,10 +2,16 @@
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen
+      - name: install xcodegen
+        run: |
+          curl -sL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xg
+          PREFIX="$HOME/.local" bash /tmp/xg/xcodegen/install.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/xcodegen" --version
       - run: bash ChessPro/Stockfish/build.sh
       - run: bash ChessPro/scripts/make-ipa.sh
       - uses: actions/upload-artifact@v4

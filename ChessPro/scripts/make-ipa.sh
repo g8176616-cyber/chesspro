@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-command -v xcodegen >/dev/null || brew install xcodegen
+command -v xcodegen >/dev/null || { echo "xcodegen missing"; exit 1; }
 xcodegen generate
 
 xcodebuild -project ChessPro.xcodeproj -scheme ChessPro -configuration Release \

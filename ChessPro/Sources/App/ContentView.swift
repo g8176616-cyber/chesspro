@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @State private var pos = Position(fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
@@ -106,9 +107,9 @@ struct ContentView: View {
         if pos.legalMoves().isEmpty { score = "game over"; return }
         let fen = pos.fen
         let profile = Styles.profile(id: styleID)
-        StockfishBridge.shared().analyzeFEN(fen, multipv: 4, depth: depth) { dicts, _ in
+        StockfishBridge.shared().analyzeFEN(fen, multipv: 4, depth: Int32(depth)) { dicts, _ in
             guard pos.fen == fen else { return }
-            let cands = (dicts as? [[String: Any]] ?? []).compactMap { Candidate(dict: $0) }
+            let cands = dicts.compactMap { Candidate(dict: ($0 as? [String: Any]) ?? [:]) }
             guard !cands.isEmpty else { return }
             let pick = MoveChooser.pick(
                 candidates: cands,
