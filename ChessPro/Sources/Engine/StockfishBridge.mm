@@ -71,7 +71,7 @@ extern int stockfish_main(int argc, char **argv);
 - (void)send:(NSString *)cmd {
     if (_toEngine < 0) return;
     NSData *d = [[cmd stringByAppendingString:@"\n"] dataUsingEncoding:NSUTF8StringEncoding];
-    const uint8_t *p = d.bytes;
+    const uint8_t *p = (const uint8_t *)d.bytes;
     size_t left = d.length;
     while (left) {
         ssize_t w = write(_toEngine, p, left);
@@ -91,7 +91,7 @@ extern int stockfish_main(int argc, char **argv);
     if (n <= 0) return;
     [_buf appendBytes:tmp length:n];
     while (1) {
-        uint8_t *base = _buf.mutableBytes;
+        uint8_t *base = (uint8_t *)_buf.mutableBytes;
         void *nl = memchr(base, '\n', _buf.length);
         if (!nl) break;
         NSUInteger len = (uint8_t *)nl - base;
