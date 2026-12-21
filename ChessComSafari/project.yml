@@ -23,11 +23,19 @@ targets:
     platform: iOS
     sources:
       - path: Extension
-        excludes: ["Resources"]
+        excludes: ["Resources", "Info.plist"]
       - path: Extension/Resources
         type: folder
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: ChessAssist
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.bruiser.chessassist.extension
-        INFOPLIST_FILE: Extension/Info.plist
         OTHER_LDFLAGS: "-framework SafariServices"
