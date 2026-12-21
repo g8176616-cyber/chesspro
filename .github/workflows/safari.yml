@@ -1,0 +1,18 @@
+name: safari-ipa
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: install xcodegen
+        run: |
+          curl -sL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xg
+          PREFIX="$HOME/.local" bash /tmp/xg/xcodegen/install.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: bash ChessComSafari/scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChessAssist-ipa
+          path: ChessComSafari/build/ChessAssist.ipa

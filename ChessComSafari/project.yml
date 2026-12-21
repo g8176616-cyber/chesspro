@@ -1,0 +1,33 @@
+name: ChessAssist
+options:
+  bundleIdPrefix: com.bruiser
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+targets:
+  ChessAssist:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bruiser.chessassist
+        INFOPLIST_FILE: App/Info.plist
+    dependencies:
+      - target: ChessAssist Extension
+        embed: true
+  ChessAssist Extension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extension
+        excludes: ["Resources"]
+      - path: Extension/Resources
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bruiser.chessassist.extension
+        INFOPLIST_FILE: Extension/Info.plist
+        OTHER_LDFLAGS: "-framework SafariServices"
