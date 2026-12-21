@@ -16,9 +16,9 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.bruiser.chessassist
         INFOPLIST_FILE: App/Info.plist
     dependencies:
-      - target: ChessAssist Extension
-        embed: true
-  ChessAssist Extension:
+      - target: ChessAssistExt
+        embed: false
+  ChessAssistExt:
     type: app-extension
     platform: iOS
     sources:
@@ -39,3 +39,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.bruiser.chessassist.extension
         OTHER_LDFLAGS: "-framework SafariServices"
+schemes:
+  ChessAssist:
+    build:
+      targets:
+        ChessAssist: all
+        ChessAssistExt: all
