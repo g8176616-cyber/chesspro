@@ -1,0 +1,23 @@
+name: ChessPro
+options:
+  bundleIdPrefix: com.bruiser
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+targets:
+  ChessPro:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bruiser.chesspro
+        INFOPLIST_FILE: Resources/Info.plist
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/ChessPro-Bridging-Header.h
+        OTHER_LDFLAGS: "-lstockfish -lc++"
+        LIBRARY_SEARCH_PATHS: "$(SRCROOT)/Stockfish/lib"
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/Stockfish/include"
+        ENABLE_BITCODE: NO
