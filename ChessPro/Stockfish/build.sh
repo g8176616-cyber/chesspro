@@ -9,7 +9,8 @@ TMP="$(mktemp -d)"
 
 curl -L -o "$TMP/sf.tgz" "https://github.com/official-stockfish/Stockfish/archive/refs/tags/$TAG.tar.gz"
 tar xzf "$TMP/sf.tgz" -C "$TMP"
-cd "$TMP/Stockfish-${TAG#sf_}/src"
+SRC="$(find "$TMP" -maxdepth 2 -type d -name src | head -1)"
+cd "$SRC"
 
 make -j"$(sysctl -n hw.ncpu)" net || true
 make -j"$(sysctl -n hw.ncpu)" build ARCH=armv8 COMP=clang \
